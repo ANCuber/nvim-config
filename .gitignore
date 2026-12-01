@@ -1,5 +1,5 @@
 .DS_Store
 
 # Contain personal details; kept on this machine only
-templates/default.tex
-templates/default.typ
+templates/lab-report.tex
+templates/homework.typ

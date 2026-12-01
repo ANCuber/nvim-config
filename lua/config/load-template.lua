@@ -5,11 +5,11 @@
 -- keep it in sync when editing the template.
 local template_dir = vim.fn.stdpath("config") .. "/templates/"
 local templates = {
-    cpp = { file = "default.cpp", line = 6 },
-    c = { file = "default.c", line = 3 },
-    tex = { file = "default.tex" },
-    plaintex = { file = "default.tex" },
-    typst = { file = "default.typ" },
+    cpp = { file = "competitive.cpp", line = 6 },
+    c = { file = "main.c", line = 3 },
+    tex = { file = "lab-report.tex" },
+    plaintex = { file = "lab-report.tex" },
+    typst = { file = "homework.typ" },
 }
 
 vim.keymap.set("n", "<F12>", function()
