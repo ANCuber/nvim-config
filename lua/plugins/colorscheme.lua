@@ -2,7 +2,6 @@ return {
     "folke/tokyonight.nvim",
     lazy = false,
     priority = 1000,
-    opts = {},
     config = function()
         require("tokyonight").setup({
             transparent = true,
@@ -10,8 +9,12 @@ return {
                 sidebars = "transparent",
                 floats = "transparent",
             },
-        }) 
-        vim.cmd[[colorscheme tokyonight]]
-        -- vim.api.nvim_set_hl(0, 'CursorLine', { bg = '#AC91CA' })
-    end
+            on_highlights = function(hl)
+                -- Vim's built-in syntax (Typst, LaTeX, ...) must not style TODO on its own;
+                -- todo-comments.lua does it for every filetype
+                hl.Todo = { link = "Comment" }
+            end,
+        })
+        vim.cmd.colorscheme("tokyonight")
+    end,
 }

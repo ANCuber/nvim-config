@@ -1,12 +1,12 @@
 return {
     "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate", -- use the command
+    branch = "master", -- the `configs` API below only exists on master, not on the new default branch
+    build = ":TSUpdate",
     config = function()
-        local config = require("nvim-treesitter.configs")
-        config.setup({
-            ensure_installed = {"lua", "cpp", "python"},
+        require("nvim-treesitter.configs").setup({
+            ensure_installed = { "c", "cpp", "lua", "python" },
             highlight = { enable = true },
             indent = { enable = true }, -- auto indent after brackets
         })
-    end
+    end,
 }

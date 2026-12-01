@@ -1,41 +1,38 @@
--- General
-vim.keymap.set("i", "jk", "<ESC>")
-vim.keymap.set("n", "<TAB>", "i<TAB>")
+local map = vim.keymap.set
+local silent = { silent = true }
 
--- Open a terminal at the buttom of the window
-vim.keymap.set("n", "<leader>t", ":belowright 12split | terminal<CR>i", { noremap = true, silent = true })
+-- General
+map("i", "jk", "<ESC>")
+map("n", "<TAB>", "i<TAB>")
+
+-- Open a terminal at the bottom of the window
+map("n", "<leader>t", ":belowright 12split | terminal<CR>i", silent)
 
 -- Move by visual lines instead of actual lines
-vim.keymap.set("n", "j", "gj", { noremap = true, silent = true })
-vim.keymap.set("n", "k", "gk", { noremap = true, silent = true })
-vim.keymap.set("n", "J", "j", { noremap = true, silent = true })
-vim.keymap.set("n", "K", "k", { noremap = true, silent = true })
-
-vim.keymap.set("v", "j", "gj", { noremap = true, silent = true })
-vim.keymap.set("v", "k", "gk", { noremap = true, silent = true })
-vim.keymap.set("v", "J", "j", { noremap = true, silent = true })
-vim.keymap.set("v", "K", "k", { noremap = true, silent = true })
+map({ "n", "v" }, "j", "gj", silent)
+map({ "n", "v" }, "k", "gk", silent)
+map({ "n", "v" }, "J", "j", silent)
+map({ "n", "v" }, "K", "k", silent)
 
 -- :noh unhighlight searched word
-vim.keymap.set("n", "<leader>us", ":noh<CR>")
+map("n", "<leader>us", ":noh<CR>")
 
--- Switch to left or right
-vim.keymap.set("n", "<leader>l", ":bnext<CR>", { noremap = true, silent = true })
-vim.keymap.set("n", "<leader>h", ":bprevious<CR>", { noremap = true, silent = true })
+-- Switch to left or right buffer
+map("n", "<leader>l", ":bnext<CR>", silent)
+map("n", "<leader>h", ":bprevious<CR>", silent)
 
 -- Neotree tab control
-vim.keymap.set("n", "<leader>e", ":Neotree reveal toggle<CR>", { noremap = true, silent = true })
+map("n", "<leader>e", ":Neotree reveal toggle<CR>", silent)
 
 -- Switch windows
-vim.keymap.set("n", "<leader>p", "<C-w>W", { noremap = true, silent = true })
-vim.keymap.set("n", "<leader>r", "<C-w>w", { noremap = true, silent = true })
+map("n", "<leader>p", "<C-w>W", silent)
+map("n", "<leader>r", "<C-w>w", silent)
 
 -- Quit
-vim.keymap.set("n", "<leader>qt", function()
+map("n", "<leader>qt", function()
     vim.cmd("Neotree close")
     vim.cmd("q")
-end, { noremap = true, silent = true})
+end, silent)
 
--- Terminal
-vim.api.nvim_set_keymap("t", "<Esc>", "<C-\\><C-n>", { noremap = true, silent = true })
-
+-- Normal mode as in terminal
+map("t", "<Esc>", "<C-\\><C-n>", silent)

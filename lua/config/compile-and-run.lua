@@ -1,31 +1,26 @@
 -- Compile and Run Codes <F5>
 
-vim.api.nvim_set_keymap("n", "<F5>", ":lua CompileRunCode()<CR>", { noremap = true, silent = true })
+-- Terminal command per filetype
+local commands = {
+    cpp = "g++-16 -Wall -Wextra -Wshadow %:r.cpp -o %:r && echo ----Compiled---- && ./%:r",
+    c = "gcc -Wall -Wextra -Wshadow %:r.c -o %:r && echo ----Compiled---- && ./%:r",
+    python = "echo ----Running---- && python3 %",
+    tex = "xelatex %",
+    plaintex = "xelatex %",
+    typst = "typst compile %",
+}
 
-function CompileRunCode()
-	vim.cmd("w")
-	vim.cmd("cd %:p:h") -- Set the working directory to the directory of the current file
+vim.keymap.set("n", "<F5>", function()
+    local command = commands[vim.bo.filetype]
+    if not command then
+        return
+    end
 
-	-- Check the file type and run appropriate commands
-	local filetype = vim.bo.filetype
-	if filetype == "cpp" then
-        -- Compile and Run .cpp file
-		vim.cmd("belowright split term://g++ -Wall -Wextra -Wshadow %:r.cpp -o %:r && echo ----Compiled---- && ./%:r")
-    elseif filetype == "c" then
-        -- Compile and Run .c file
-        vim.cmd("belowright split term://gcc -Wall -Wextra -Wshadow %:r.c -o %:r && echo ----Compiled---- && ./%:r")
-	elseif filetype == "python" then
-        -- Run .py file
-	    vim.cmd("belowright split term://echo ----Running---- && python3 %")
-	elseif filetype == "plaintex" or filetype == "tex" then
-		-- Compile .tex file
-		vim.cmd("belowright split term://xelatex %")
-    elseif filetype == "typst" then
-        -- Compile .typ file
-        vim.cmd("belowright split term://typst compile %")
-	end
+    vim.cmd("w")
+    vim.cmd("cd %:p:h") -- Set the working directory to the directory of the current file
+    vim.cmd("belowright split term://" .. command)
 
-	vim.defer_fn(function()
-	    vim.cmd("startinsert")
-	end, 100) -- 100ms delay to ensure the terminal is ready
-end
+    vim.defer_fn(function()
+        vim.cmd("startinsert")
+    end, 100) -- 100ms delay to ensure the terminal is ready
+end, { silent = true })

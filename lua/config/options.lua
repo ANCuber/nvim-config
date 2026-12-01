@@ -1,31 +1,24 @@
 -- vim options
+-- (syntax, autoindent, smarttab, ruler, hlsearch, incsearch, showcmd, wrap
+-- and wrapscan are already on by default in Neovim)
+local opt = vim.opt
 
 -- Basics
-vim.cmd("syn on")
-vim.cmd("syn enable")
-
-vim.cmd("set mouse=a")
-vim.cmd("set ai sta et")
-vim.cmd("set tabstop=4")
-vim.cmd("set softtabstop=4")
-vim.cmd("set shiftwidth=4")
-vim.cmd("set ru rnu nu") 
+opt.mouse = "a"
+opt.expandtab = true
+opt.tabstop = 4
+opt.softtabstop = 4
+opt.shiftwidth = 4
+opt.number = true
+opt.relativenumber = true
+opt.cursorline = true
 
 -- Search
-vim.cmd("set hlsearch incsearch")
-vim.cmd("set ignorecase")
-vim.cmd("set smartcase")
+opt.ignorecase = true
+opt.smartcase = true
 
-vim.cmd("set showcmd")
-vim.cmd("set cursorline")
-
--- Wraping
-vim.cmd("set wrap")
-vim.cmd("set linebreak")
-vim.cmd("set wrapscan")
+-- Wrapping
+opt.linebreak = true
 
 -- Scrolling
-vim.cmd("set scrolloff=5")
-
--- For gitsigns
--- vim.cmd("set signcolumn=yes")
+opt.scrolloff = 5

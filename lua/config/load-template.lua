@@ -1,25 +1,24 @@
-vim.api.nvim_set_keymap("n", "<F12>", ":lua LoadTemplate()<CR>", { noremap = true, silent = true })
+-- Load a template into the current buffer <F12>
 
-function LoadTemplate()
-	local filetype = vim.bo.filetype
+-- `line` is where the cursor lands before a new line is opened below it
+local templates = {
+    cpp = { file = "~/Documents/Defaults/Cpp/default.cpp", line = 6 },
+    c = { file = "~/Documents/Defaults/C/default.c", line = 3 },
+    tex = { file = "~/Documents/Defaults/Latex/default.tex" },
+    plaintex = { file = "~/Documents/Defaults/Latex/default.tex" },
+    typst = { file = "~/Documents/Defaults/Typst/default.typ" },
+}
 
-    if filetype == "cpp" then
-        vim.cmd("r ~/Documents/Defaults/Cpp/default.cpp")
-        vim.cmd("normal! ggdd")
-        vim.cmd("7")
-        vim.api.nvim_feedkeys("o", "n", false)
-    elseif filetype == "c" then
-        vim.cmd("r ~/Documents/Defaults/C/default.c")
-        vim.cmd("normal! ggdd")
-        vim.cmd("3")
-        vim.api.nvim_feedkeys("o", "n", false)
-	elseif filetype == "plaintex" or filetype == "tex" then
-	    vim.cmd("r ~/Documents/Defaults/Latex/default.tex")
-        vim.cmd("normal! ggdd")
-    elseif filetype == "typst" then
-        vim.cmd("r ~/Documents/Defaults/Typst/default.typ")
-        vim.cmd("normal! ggdd")
+vim.keymap.set("n", "<F12>", function()
+    local template = templates[vim.bo.filetype]
+    if not template then
+        return
     end
-end
 
-
+    vim.cmd("r " .. template.file)
+    vim.cmd("normal! ggdd")
+    if template.line then
+        vim.cmd(tostring(template.line))
+        vim.api.nvim_feedkeys("o", "n", false)
+    end
+end, { silent = true })
