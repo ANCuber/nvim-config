@@ -1,12 +1,15 @@
 -- Load a template into the current buffer <F12>
 
--- `line` is where the cursor lands before a new line is opened below it
+-- Templates live in the `templates/` folder of this config.
+-- `line` is where the cursor lands before a new line is opened below it;
+-- keep it in sync when editing the template.
+local template_dir = vim.fn.stdpath("config") .. "/templates/"
 local templates = {
-    cpp = { file = "~/Documents/Defaults/Cpp/default.cpp", line = 6 },
-    c = { file = "~/Documents/Defaults/C/default.c", line = 3 },
-    tex = { file = "~/Documents/Defaults/Latex/default.tex" },
-    plaintex = { file = "~/Documents/Defaults/Latex/default.tex" },
-    typst = { file = "~/Documents/Defaults/Typst/default.typ" },
+    cpp = { file = "default.cpp", line = 6 },
+    c = { file = "default.c", line = 3 },
+    tex = { file = "default.tex" },
+    plaintex = { file = "default.tex" },
+    typst = { file = "default.typ" },
 }
 
 vim.keymap.set("n", "<F12>", function()
@@ -15,7 +18,7 @@ vim.keymap.set("n", "<F12>", function()
         return
     end
 
-    vim.cmd("r " .. template.file)
+    vim.cmd("r " .. vim.fn.fnameescape(template_dir .. template.file))
     vim.cmd("normal! ggdd")
     if template.line then
         vim.cmd(tostring(template.line))

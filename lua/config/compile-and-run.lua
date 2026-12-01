@@ -18,7 +18,7 @@ vim.keymap.set("n", "<F5>", function()
 
     vim.cmd("w")
     vim.cmd("cd %:p:h") -- Set the working directory to the directory of the current file
-    vim.cmd("belowright split term://" .. command)
+    vim.cmd("belowright 12split term://" .. command) -- same height as the <leader>t terminal
 
     vim.defer_fn(function()
         vim.cmd("startinsert")
