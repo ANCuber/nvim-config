@@ -26,7 +26,13 @@ map("n", "<leader>us", ":noh<CR>")
 -- <leader>l / <leader>h (next / previous tab) and <leader>q (close) are in buffer-control.lua
 
 -- Neotree tab control
-map("n", "<leader>e", ":Neotree reveal toggle<CR>", silent)
+map("n", "<leader>e", function()
+    -- On the full-screen tree there is no file to sit beside, so a sidebar makes no sense
+    if vim.bo.filetype == "neo-tree" and #vim.api.nvim_tabpage_list_wins(0) == 1 then
+        return
+    end
+    vim.cmd("Neotree reveal toggle")
+end, silent)
 
 -- Switch windows
 map("n", "<leader>p", "<C-w>W", silent)

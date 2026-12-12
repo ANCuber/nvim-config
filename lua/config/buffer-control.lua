@@ -7,9 +7,9 @@
 --   * a terminal is running a program -> refuses with an error, nothing is touched
 --   * otherwise all terminals are closed, then:
 --       - other tabs remain -> jumps to the tab used before this one; windows keep their layout
---       - last tab          -> quits Neovim, or leaves neo-tree full-sized if it is open
+--       - last tab          -> replaced by a full-screen neo-tree (pick a file, or <leader>q to quit)
 -- In a terminal: closes that terminal (even if a program is running) and returns to the tab.
--- In neo-tree:   closes the tree, or quits Neovim if the tree is the only window left.
+-- In neo-tree:   closes the sidebar; on the full-screen tree it quits Neovim.
 -- Anywhere else (help, quickfix, plugin windows): does nothing.
 
 local function is_tab(buf)
@@ -113,14 +113,23 @@ local function close_tab(buf)
             vim.api.nvim_win_set_buf(win, target)
         end
         vim.api.nvim_buf_delete(buf, {})
-    elseif find_window(is_neo_tree) then
-        -- Last tab, tree open: close its windows so the tree takes the whole screen
-        for _, win in ipairs(vim.fn.win_findbuf(buf)) do
-            vim.api.nvim_win_close(win, true)
-        end
-        vim.api.nvim_buf_delete(buf, {})
     else
-        quit_neovim()
+        -- Last tab: replace it with a full-screen tree (closing the sidebar if it is open).
+        -- Opened this way, picking a file replaces the tree with that file.
+        local win = vim.api.nvim_get_current_win()
+        for _, other in ipairs(vim.fn.win_findbuf(buf)) do
+            if other ~= win then
+                vim.api.nvim_win_close(other, true)
+            end
+        end
+        if find_window(is_neo_tree) then
+            vim.cmd("Neotree close")
+            vim.api.nvim_set_current_win(win)
+        end
+        vim.cmd("Neotree position=current")
+        if vim.api.nvim_buf_is_valid(buf) then
+            vim.api.nvim_buf_delete(buf, {})
+        end
     end
 end
 
