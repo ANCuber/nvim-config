@@ -51,7 +51,7 @@ return {
 
             -- Every server installed through Mason is started automatically
             require("mason-lspconfig").setup({
-                ensure_installed = { "clangd", "pyright", "tinymist" },
+                ensure_installed = { "clangd", "pyright", "tinymist", "marksman" },
                 automatic_enable = {
                     exclude = { "ts_ls" }, -- vtsls already handles JS/TS
                 },
